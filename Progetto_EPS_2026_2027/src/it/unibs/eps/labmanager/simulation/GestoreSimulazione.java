@@ -41,21 +41,24 @@ public class GestoreSimulazione {
      * </p>
      */
 	public void avviaSim() {
-		int nUsers = 6;
-		executor = Executors.newFixedThreadPool(nUsers);
 		
-		// Nomi utenti e tipologie strumenti
-		String[] nomi= {"Anna", "Luca", "Sara", "Eugenio", "Giulia", "Matteo"};
-		// Simulo piu' richieste dello stesso tipo
-		TipoStrumento[] tipo = {TipoStrumento.OSCILLOSCOPIO, TipoStrumento.OSCILLOSCOPIO,
-								TipoStrumento.OSCILLOSCOPIO, TipoStrumento.GENERATORE,
-								TipoStrumento.MULTIMETRO, TipoStrumento.MULTIMETRO};
-		for(int i=0;i<nUsers;i++) {
-			Runnable utente = new UserThread(nomi[i],tipo[i],monitor);
-			executor.execute(utente);
+		if(!isRunning()) {
+			int nUsers = 6;
+			executor = Executors.newFixedThreadPool(nUsers);
+			
+			// Nomi utenti e tipologie strumenti
+			String[] nomi= {"Anna", "Luca", "Sara", "Eugenio", "Giulia", "Matteo"};
+			// Simulo piu' richieste dello stesso tipo
+			TipoStrumento[] tipo = {TipoStrumento.OSCILLOSCOPIO, TipoStrumento.OSCILLOSCOPIO,
+									TipoStrumento.OSCILLOSCOPIO, TipoStrumento.GENERATORE,
+									TipoStrumento.MULTIMETRO, TipoStrumento.MULTIMETRO};
+			for(int i=0;i<nUsers;i++) {
+				Runnable utente = new UserThread(nomi[i],tipo[i],monitor);
+				executor.execute(utente);
+			}
+			
+			executor.shutdown();
 		}
-		
-		executor.shutdown();
 	}
 	
     /**

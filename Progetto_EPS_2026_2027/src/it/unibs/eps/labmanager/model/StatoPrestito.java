@@ -25,7 +25,7 @@ public enum StatoPrestito {
 	/**
 	 * Restituisce il nome descrittivo dello stato del prestito (es. per interfacce grafiche o stampe).
 	 * 
-	 * @return Una stringa contenente il nome descrittivo
+	 * @return Una stringa contenente il nome descrittivo è
 	 */
 	public String getNomeDescrittivo() {
 		return nomeDescrittivo;
